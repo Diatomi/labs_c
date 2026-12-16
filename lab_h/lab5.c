@@ -13,6 +13,7 @@ double sum(double n1, double n2);
 double sub(double n1, double n2);
 double mul(double n1, double n2);
 double divDouble(double n1, double n2);
+int parseOperand(const char * str, double ans, double * value);
 void printArrInt(const int arr[], size_t size);
 void printArrDouble(const double arr[], size_t size);
 void printArrStr(char * arr[], size_t size);
@@ -56,15 +57,93 @@ int main()
         (вывод) bye bye
     */
 
-    // {
-    //     printf("-1-\n");
+    {
+        printf("-1-\n");
+        printf("Welcome to the Calculator\n");
 
-    //     double (*operation)(double, double);
+        const char * exitMsg = "Enter 'x' to exit\n";
+        const char * incInpMsg = "Incorrect input, please try again\n";
+        const char * divZeroMsg = "Cannot divide by zero, please try again\n";
+        const char * byeMsg = "Bye bye\n";
 
-    // }
+        printf("%s", exitMsg);
+
+        char line[128];
+        char left[32], op[32], right[32], extra[2];
+        double ans = 0.0;
+        while(1) {
+            
+            if (fgets(line, sizeof(line), stdin) == NULL) {
+                break;
+            }
+            
+            int parts = sscanf(line, "%31s %31s %31s %1s", left, op, right, extra);
+            if (parts == EOF) {
+                printf("%s", exitMsg);
+                continue;
+            }
+            if ((parts == 1) && (strcmp(left, "x") == 0)) {
+                printf("%s", byeMsg);
+                break;
+            }
+            if (parts != 3) {
+                printf("%s", incInpMsg);
+                continue;
+            }
+            
+            if (op[1] != '\0') {
+                printf("%s", incInpMsg);
+                continue; 
+            }
+            double (*operation)(double, double);
+            switch (op[0])
+            {
+                case '+':
+                    operation = sum;
+                    break;
+                case '-':
+                    operation = sub;
+                    break;
+                case '*':
+                    operation = mul;
+                    break;
+                case '/':
+                    operation = divDouble;
+                    break;
+                case '^':
+                    operation = pow;
+                    break;
+                default:
+                    operation = NULL;
+            }
+
+            if (operation == NULL) {
+                printf("%s", incInpMsg);
+                continue;
+            }
+
+            double x, y;
+            if (!parseOperand(left, ans, &x)) {
+                printf("%s", incInpMsg);
+                continue;
+            }
+            if (!parseOperand(right, ans, &y)) {
+                printf("%s", incInpMsg);
+                continue;
+            }
+
+            if (op[0] == '/' && y == 0.0) {
+                printf("%s", divZeroMsg);
+                continue;
+            }
+
+            ans = operation(x, y);
+            printf("%g\n", ans);
+        }
+    }
 
 
-    printf("\n-2-\n");
+    printf("-2-\n");
     // --- Задание 2. Указатель на функцию в качестве аргумента ---
     // 2а. Реализуйте функцию сортировки любых объектов sort, которая принимает следующие параметры:
     // 1) указатель на первый сортируемый элемент (void*)
@@ -203,6 +282,21 @@ double mul(double n1, double n2)
 double divDouble(double n1, double n2)
 {
     return n1 / n2;
+}
+
+
+int parseOperand(const char * str, double ans, double * value)
+{
+    if (strcmp(str, "ANS") == 0) {
+        *value = ans;
+        return 1;
+    }
+
+    char * endptr = NULL;
+    *value = strtod(str, &endptr);
+
+    if (endptr == str || *endptr != '\0') return 0;
+    return 1;
 }
 
 
