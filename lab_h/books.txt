@@ -1,0 +1,30 @@
+Michio Kaku
+Physics of the Impossible
+2008
+15.500000
+Popular Science
+Frank Herbert
+Dune
+1965
+12.990000
+Sci-Fi
+Brian Kernighan
+The C Programming Language
+1988
+45.000000
+Computer Science
+George Orwell
+1984
+1949
+9.950000
+Dystopian Fiction
+J. R. R. Tolkien
+The Lord of the Rings
+1954
+24.750000
+High Fantasy
+Aditya Y. Bhargava
+Grokking Algorithms
+2016
+42.500000
+Computer Science
